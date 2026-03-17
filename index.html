@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<title>ForJA</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+background:#0a0a0a;
+color:white;
+font-family:Poppins;
+}
+
+/* HEADER */
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 50px;
+background:#111;
+border-bottom:1px solid #222;
+}
+
+.logo{
+font-family:Orbitron;
+font-size:36px;
+letter-spacing:3px;
+background:linear-gradient(45deg,#ff5a00,#ff9d00);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.slogan{
+font-size:13px;
+color:#aaa;
+}
+
+nav{
+display:none;
+}
+
+nav button{
+margin-left:10px;
+}
+
+/* BUTTON */
+
+button{
+background:#ff5a00;
+border:none;
+padding:10px 16px;
+border-radius:8px;
+color:white;
+cursor:pointer;
+transition:0.2s;
+}
+
+button:hover{
+background:#ff7a2d;
+transform:scale(1.05);
+}
+
+/* CONTAINER */
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:40px;
+}
+
+/* CARDS */
+
+.card{
+background:#141414;
+padding:30px;
+border-radius:14px;
+margin-bottom:25px;
+border:1px solid #222;
+animation:fade 0.4s ease;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(10px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* INPUT */
+
+input, textarea{
+padding:10px;
+border:none;
+border-radius:6px;
+margin-right:8px;
+}
+
+/* HÁBITOS */
+
+ul{
+list-style:none;
+padding:0;
+}
+
+li{
+background:#1f1f1f;
+padding:16px;
+border-radius:10px;
+margin-bottom:12px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+transition:0.2s;
+}
+
+li:hover{
+transform:scale(1.02);
+}
+
+/* PROGRESS */
+
+.progressbar{
+height:14px;
+background:#333;
+border-radius:10px;
+overflow:hidden;
+margin-top:10px;
+}
+
+.progress{
+height:100%;
+background:linear-gradient(90deg,#ff5a00,#ff9d00);
+width:0%;
+transition:0.3s;
+}
+
+/* XP BAR */
+
+.xpbar{
+height:12px;
+background:#333;
+border-radius:10px;
+overflow:hidden;
+margin-top:5px;
+}
+
+.xp{
+height:100%;
+background:#00c853;
+width:0%;
+transition:0.3s;
+}
+
+/* PREMIUM */
+
+.premium-box{
+text-align:center;
+padding:30px;
+border:2px dashed #ff5a00;
+border-radius:10px;
+}
+
+/* HIDDEN */
+
+.hidden{
+display:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div>
+<div class="logo">FORJA</div>
+<div class="slogan">comece já e se forjar</div>
+</div>
+
+<nav>
+<button onclick="showPage('home')">Dashboard</button>
+<button onclick="showPage('habits')">Hábitos</button>
+<button onclick="showPage('premium')">Premium</button>
+<button onclick="showPage('about')">Sobre</button>
+</nav>
+
+</header>
+
+<div class="container">
+
+<!-- LOGIN -->
+
+<div id="login">
+<h2>Entrar no ForJA</h2>
+<input id="username" placeholder="Usuário">
+<button onclick="login()">Entrar</button>
+</div>
+
+<!-- DASHBOARD -->
+
+<div id="home" class="hidden">
+
+<div class="card">
+<h2>🔥 Streak</h2>
+<p style="font-size:34px"><span id="streak">0</span> dias</p>
+</div>
+
+<div class="card">
+<h3>Nível <span id="level">1</span></h3>
+
+<div class="xpbar">
+<div id="xpBar" class="xp"></div>
+</div>
+
+<p><span id="xpText">0</span> XP</p>
+
+</div>
+
+</div>
+
+<!-- HÁBITOS -->
+
+<div id="habits" class="hidden">
+
+<div class="card">
+
+<h3>Novo hábito</h3>
+
+<input id="habitName" placeholder="Nome">
+<input id="habitDesc" placeholder="Descrição">
+
+<button onclick="addHabit()">Adicionar</button>
+
+</div>
+
+<div class="card">
+
+<ul id="habitList"></ul>
+
+<h4>Progresso diário</h4>
+
+<div class="progressbar">
+<div id="progressBar" class="progress"></div>
+</div>
+
+<p id="progressText">0%</p>
+
+</div>
+
+</div>
+
+<!-- PREMIUM -->
+
+<div id="premium" class="hidden">
+
+<div id="premiumLocked" class="card premium-box">
+
+<h2>FORJA PREMIUM</h2>
+
+<p>
+O ForJA Premium libera acesso à <b>Forj.IA</b>,
+uma inteligência que ajuda você a construir
+disciplina, hábitos e rotina.
+</p>
+
+<p>
+Ela responde perguntas sobre motivação,
+organização da vida e evolução pessoal.
+</p>
+
+<button onclick="ativarPremium()">Desbloquear Premium</button>
+
+</div>
+
+
+<div id="forjIA" class="card hidden">
+
+<h2>Forj.IA</h2>
+
+<p>Faça uma pergunta sobre hábitos ou disciplina.</p>
+
+<textarea id="perguntaIA" style="width:100%;height:80px;"></textarea>
+
+<br><br>
+
+<button onclick="perguntarIA()">Perguntar</button>
+
+<p id="respostaIA" style="margin-top:20px;"></p>
+
+</div>
+
+</div>
+
+<!-- SOBRE -->
+
+<div id="about" class="hidden">
+
+<div class="card">
+
+<h2>Sobre o ForJA</h2>
+
+<p>
+O ForJA foi criado para ajudar pessoas a
+desenvolver disciplina através da repetição
+de pequenos hábitos diários.
+</p>
+
+<p>
+Grandes mudanças começam com pequenas ações.
+</p>
+
+<p>
+ForJA — comece já e se forjar.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let currentUser=null
+let habits=[]
+let streak=0
+let xp=0
+let level=1
+let premium=false
+
+window.onload=function(){
+
+["home","habits","premium","about"].forEach(p=>{
+document.getElementById(p).classList.add("hidden")
+})
+
+document.querySelector("nav").style.display="none"
+
+}
+
+function showPage(page){
+
+if(!currentUser)return
+
+["home","habits","premium","about"].forEach(p=>{
+document.getElementById(p).classList.add("hidden")
+})
+
+document.getElementById(page).classList.remove("hidden")
+
+}
+
+function login(){
+
+let user=document.getElementById("username").value
+if(!user)return
+
+currentUser=user
+
+document.querySelector("nav").style.display="block"
+
+document.getElementById("login").classList.add("hidden")
+
+showPage("home")
+
+renderHabits()
+updateUI()
+
+}
+
+function addHabit(){
+
+let name=document.getElementById("habitName").value
+let desc=document.getElementById("habitDesc").value
+
+if(!name)return
+
+habits.push({name,desc,done:false})
+
+document.getElementById("habitName").value=""
+document.getElementById("habitDesc").value=""
+
+renderHabits()
+
+}
+
+function toggleHabit(i){
+
+habits[i].done=!habits[i].done
+
+xp+=10
+
+checkLevel()
+
+renderHabits()
+
+}
+
+function deleteHabit(i){
+
+habits.splice(i,1)
+
+renderHabits()
+
+}
+
+function renderHabits(){
+
+let list=document.getElementById("habitList")
+
+list.innerHTML=""
+
+let done=0
+
+habits.forEach((h,i)=>{
+
+if(h.done)done++
+
+let li=document.createElement("li")
+
+let info=document.createElement("div")
+
+info.innerHTML="<b>"+h.name+"</b><br><small>"+h.desc+"</small>"
+
+let actions=document.createElement("div")
+
+let check=document.createElement("input")
+check.type="checkbox"
+check.checked=h.done
+check.onclick=()=>toggleHabit(i)
+
+let del=document.createElement("button")
+del.textContent="X"
+del.onclick=()=>deleteHabit(i)
+
+actions.appendChild(check)
+actions.appendChild(del)
+
+li.appendChild(info)
+li.appendChild(actions)
+
+list.appendChild(li)
+
+})
+
+let total=habits.length
+
+let percent=total?Math.round(done/total*100):0
+
+document.getElementById("progressText").textContent=percent+"%"
+
+document.getElementById("progressBar").style.width=percent+"%"
+
+}
+
+function updateUI(){
+
+document.getElementById("streak").textContent=streak
+document.getElementById("level").textContent=level
+document.getElementById("xpText").textContent=xp
+
+document.getElementById("xpBar").style.width=(xp/(level*100))*100+"%"
+
+}
+
+function checkLevel(){
+
+let needed=level*100
+
+if(xp>=needed){
+level++
+xp=0
+}
+
+}
+
+function ativarPremium(){
+
+premium=true
+
+document.getElementById("premiumLocked").classList.add("hidden")
+
+document.getElementById("forjIA").classList.remove("hidden")
+
+}
+
+function perguntarIA(){
+
+let pergunta=document.getElementById("perguntaIA").value.toLowerCase()
+
+let resposta="Comece pequeno. Grandes mudanças nascem de hábitos simples."
+
+if(pergunta.includes("disciplina")){
+resposta="Disciplina nasce da repetição diária, não da motivação."
+}
+
+else if(pergunta.includes("rotina")){
+resposta="Comece com poucos hábitos essenciais e repita-os todos os dias."
+}
+
+else if(pergunta.includes("motivação")){
+resposta="Motivação é passageira. Disciplina é o que mantém o progresso."
+}
+
+else if(pergunta.includes("acordar")){
+resposta="Para acordar cedo, durma sempre no mesmo horário."
+}
+
+document.getElementById("respostaIA").innerText=resposta
+
+}
+
+</script>
+
+</body>
+</html>
